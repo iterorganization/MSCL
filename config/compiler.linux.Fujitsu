@@ -1,0 +1,12 @@
+#  VERSION : 28.05.95 18:37
+
+# File compiler.macro for SGI f77
+
+FC	 = f95f
+NFLAGS	 = -O0
+FFLAGS	 = -O3 -Ad -Am -X9 -Kfast,eval -x-
+FFLAGS	 = -O3 -Am -X9 -Kfast,eval -x-
+COMPILE  = ${FC} -c ${FFLAGS}
+COMPILENO  = ${FC} -c ${NFLAGS}
+CPP	 = -/lib/cpp
+

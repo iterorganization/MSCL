@@ -1,0 +1,11 @@
+#  VERSION : 28.05.95 18:37
+
+# File compiler.macro for SGI f77
+
+FC	 = f77
+NFLAGS	 = -O0 -nocpp -static -n32
+FFLAGS	 = -O -nocpp -static -n32
+COMPILE  = ${FC} -c ${FFLAGS}
+COMPILENO  = ${FC} -c ${NFLAGS}
+CPP	 = /lib/cpp
+

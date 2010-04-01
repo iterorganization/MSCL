@@ -1,0 +1,58 @@
+#  VERSION : 28.05.95 18:08
+
+SHELL=/bin/sh
+CC=cc -c
+
+include config/compiler.${WSTYPE}
+
+INCLUDE=-Isrc/include
+
+VPATH=src/amd:src/imprt:src/sfun:src/math:src/matr:src/util:src/vect
+
+SRC= qexith.F qrdarg.F qrneon.F sighve.F svhic0.F svhih.F svhihe.F svieh.F svxhht.F impanl.F impchf.F impdc.F impdca.F implin.F impmes.F import.F impset.F rearr.F rearre.F skipit.F autrkn.F bansys.F evalsp.F evlbcs.F evlspl.F gauss.F gauss2.F lineqn.F newmin.F polint.F solsys.F splbcb.F splcfn.F splcfp.F splinv.F stprkn.F zeroin.F mpres.F mtsend.F trictu.F ddawsn.F derf.F erf.F expinv.F rnd1.F urand.F basenm.F ctail.F ctime.F date2.c ifshtd.F lefta.F prihdi.F prihdr.F scheof.F sortia.F upcase.F bfill.F bsend.F lvmaxa.F lvsend.F minmax.F rbsend.F vadd.F valog.F vbias.F vdot.F vexp.F vmin.F vmod.F vmodsq.F vrbias.F vrvrs.F vsend.F vzero.F
+
+objs=	$(SRC:.F=.o)
+OBJS=	$(objs:.c=.o)
+
+LIB = $(WSTYPE)/libmscl.a
+DEST = $(OBJS:%.o=$(WSTYPE)/%.o)
+
+$(WSTYPE)/%.o : %.F
+	${CPP} -P -C $(INCLUDE) $< ${WSTYPE}/$*.f
+	$(COMPILE) -o ${WSTYPE}/$*.o ${WSTYPE}/$*.f
+
+$(WSTYPE)/%.o : %.c
+	$(CC) -o ${WSTYPE}/$*.o $<
+
+all: $(LIB)
+
+$(LIB): $(DEST) Makefile
+	ar -r $(LIB) $(DEST)
+
+clean:
+	rm -rf ${WSTYPE}/*.o ${WSTYPE}/*.f $(LIB)
+
+depend: $(SRC)
+	makedepend -f ${WSTYPE}/dependencies.${WSTYPE} ${INCLUDE} $^
+	mv ${WSTYPE}/dependencies.${WSTYPE} ${WSTYPE}/dependencies.${WSTYPE}.bak
+	sed -e '3,$$s/^/${WSTYPE}\//' ${WSTYPE}/dependencies.${WSTYPE}.bak > ${WSTYPE}/dependencies.${WSTYPE}
+
+listsrc:
+	cd src ; echo " " *.F *.c
+
+tags:
+	rm TAGS ; etags src/*.F src/*.c src/*/*.F src/*/*.c
+
+$(WSTYPE)/import.o : import.F
+	${CPP} -P -C $(INCLUDE) $< $*.f
+	$(COMPILENO) -o $*.o $*.f
+
+install: all
+	cp $(WSTYPE)/libmscl.a ${SOLPS_LIB}/libmscl.a
+	ranlib ${SOLPS_LIB}/libmscl.a
+
+${WSTYPE}/dependencies.${WSTYPE}:
+	- mkdir ${WSTYPE}
+	touch ${WSTYPE}/dependencies.${WSTYPE}
+
+include ${WSTYPE}/dependencies.${WSTYPE}

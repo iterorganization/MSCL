@@ -1,0 +1,11 @@
+#  VERSION : 28.05.95 18:01
+
+# File compiler.macro for IBM xlf
+
+FC	 = xlf
+NFLAGS	 =
+FFLAGS	 = -O
+COMPILE  = ${FC} -c ${FFLAGS}
+COMPILENO  = ${FC} -c ${NFLAGS}
+CPP	 = /lib/cpp
+

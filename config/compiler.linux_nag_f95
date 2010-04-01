@@ -1,0 +1,11 @@
+#  VERSION : 28.05.95 18:37
+
+# File compiler.macro for SGI f77
+
+FC	 = f95n
+NFLAGS	 = -O0
+FFLAGS	 = -O4 -maxcontin=99 -mismatch_all -Wc,-malign-double -Wc=/usr/bin/gcc
+COMPILE  = ${FC} -c ${FFLAGS}
+COMPILENO  = ${FC} -c ${NFLAGS}
+CPP	 = -/lib/cpp -traditional
+
