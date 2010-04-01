@@ -1,5 +1,5 @@
       parameter (nform=4, maxkey=8, nnum=17,
-     ,   lterm=5, lenw=32, maxlin=255)
+     ,   lterm=5, lenw=255, maxlin=255)
       logical dumanl,immed,nonam,ybrl,ybrr,yastr,
      ,                    exls,erenc,done,fixkey,yline
       character blnc,blnam*(maxkey),term,aform,number,
