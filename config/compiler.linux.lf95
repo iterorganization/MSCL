@@ -1,0 +1,11 @@
+#  VERSION : 28.05.95 18:37
+
+# File compiler.macro for Linux lf95 
+
+FC	 = lf95
+NFLAGS	 = -O0
+FFLAGS	 = -O3
+COMPILE  = ${FC} -c ${FFLAGS}
+COMPILENO  = ${FC} -c ${NFLAGS}
+CPP	 = -/lib/cpp -traditional
+
