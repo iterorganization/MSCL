@@ -13,7 +13,7 @@ c
       do 100 j=1,m1
 c
 c
-      r=1.e-38    ! DPC 2000.07.21 was 1.e-75
+      r=1.e-37    ! DPC 2000.07.21 was 1.e-75
       n=0
       do 101 k=j,m
       kk=ind(k)
