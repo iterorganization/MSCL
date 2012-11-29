@@ -41,7 +41,7 @@ listsrc:
 	cd src ; echo " " *.F *.c
 
 tags:
-	rm TAGS ; etags src/*.F src/*.c src/*/*.F src/*/*.c
+	rm -f TAGS ; etags src/*.F src/*.c src/*/*.F src/*/*.c
 
 $(WSTYPE)/import.o : import.F
 	${CPP} -P -C $(INCLUDE) $< $*.f
@@ -52,7 +52,7 @@ install: all
 	ranlib ${SOLPS_LIB}/libmscl.a
 
 ${WSTYPE}/dependencies.${WSTYPE}:
-	- mkdir ${WSTYPE}
+	-mkdir -p ${WSTYPE}
 	touch ${WSTYPE}/dependencies.${WSTYPE}
 
 include ${WSTYPE}/dependencies.${WSTYPE}
