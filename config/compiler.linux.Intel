@@ -2,7 +2,8 @@
 
 # File compiler.macro for SGI f77
 
-FC	 = f95i -v 9.1
+# FC	 = f95i -v 9.1
+FC	 = ifort
 NFLAGS	 = -O0
 FFLAGS	 = -O
 COMPILE  = ${FC} -c ${FFLAGS}
