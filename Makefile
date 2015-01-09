@@ -3,7 +3,7 @@
 SHELL=/bin/sh
 CC=cc -c
 
-include config/compiler.${WSTYPE}
+include config/compiler.${OBJECTCODE}
 
 INCLUDE=-Isrc/include
 
@@ -14,15 +14,15 @@ SRC= qexith.F qrdarg.F qrneon.F sighve.F svhic0.F svhih.F svhihe.F svieh.F svxhh
 objs=	$(SRC:.F=.o)
 OBJS=	$(objs:.c=.o)
 
-LIB = $(WSTYPE)/libmscl.a
-DEST = $(OBJS:%.o=$(WSTYPE)/%.o)
+LIB = $(OBJECTCODE)/libmscl.a
+DEST = $(OBJS:%.o=$(OBJECTCODE)/%.o)
 
-$(WSTYPE)/%.o : %.F
-	${CPP} -P -C $(INCLUDE) $< ${WSTYPE}/$*.f
-	$(COMPILE) -o ${WSTYPE}/$*.o ${WSTYPE}/$*.f
+$(OBJECTCODE)/%.o : %.F
+	${CPP} -P -C $(INCLUDE) $< ${OBJECTCODE}/$*.f
+	$(COMPILE) -o ${OBJECTCODE}/$*.o ${OBJECTCODE}/$*.f
 
-$(WSTYPE)/%.o : %.c
-	$(CC) -o ${WSTYPE}/$*.o $<
+$(OBJECTCODE)/%.o : %.c
+	$(CC) -o ${OBJECTCODE}/$*.o $<
 
 all: $(LIB)
 
@@ -30,12 +30,12 @@ $(LIB): $(DEST) Makefile
 	ar -r $(LIB) $(DEST)
 
 clean:
-	rm -rf ${WSTYPE}/*.o ${WSTYPE}/*.f $(LIB)
+	rm -rf ${OBJECTCODE}/*.o ${OBJECTCODE}/*.f $(LIB)
 
 depend: $(SRC)
-	makedepend -f ${WSTYPE}/dependencies.${WSTYPE} ${INCLUDE} $^
-	mv ${WSTYPE}/dependencies.${WSTYPE} ${WSTYPE}/dependencies.${WSTYPE}.bak
-	sed -e '3,$$s/^/${WSTYPE}\//' ${WSTYPE}/dependencies.${WSTYPE}.bak > ${WSTYPE}/dependencies.${WSTYPE}
+	makedepend -f ${OBJECTCODE}/dependencies.${OBJECTCODE} ${INCLUDE} $^
+	mv ${OBJECTCODE}/dependencies.${OBJECTCODE} ${OBJECTCODE}/dependencies.${OBJECTCODE}.bak
+	sed -e '3,$$s/^/${OBJECTCODE}\//' ${OBJECTCODE}/dependencies.${OBJECTCODE}.bak > ${OBJECTCODE}/dependencies.${OBJECTCODE}
 
 listsrc:
 	cd src ; echo " " *.F *.c
@@ -43,16 +43,16 @@ listsrc:
 tags:
 	rm -f TAGS ; etags src/*.F src/*.c src/*/*.F src/*/*.c
 
-$(WSTYPE)/import.o : import.F
+$(OBJECTCODE)/import.o : import.F
 	${CPP} -P -C $(INCLUDE) $< $*.f
 	$(COMPILENO) -o $*.o $*.f
 
 install: all
-	cp $(WSTYPE)/libmscl.a ${SOLPS_LIB}/libmscl.a
+	cp $(OBJECTCODE)/libmscl.a ${SOLPS_LIB}/libmscl.a
 	ranlib ${SOLPS_LIB}/libmscl.a
 
-${WSTYPE}/dependencies.${WSTYPE}:
-	-mkdir -p ${WSTYPE}
-	touch ${WSTYPE}/dependencies.${WSTYPE}
+${OBJECTCODE}/dependencies.${OBJECTCODE}:
+	-mkdir -p ${OBJECTCODE}
+	touch ${OBJECTCODE}/dependencies.${OBJECTCODE}
 
-include ${WSTYPE}/dependencies.${WSTYPE}
+include ${OBJECTCODE}/dependencies.${OBJECTCODE}
