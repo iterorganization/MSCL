@@ -1,0 +1,13 @@
+# Files and directories to exclude from Git repository
+*~
+*.[oa]
+*.mod
+
+LISTOBJ
+linux.*/
+g77*/
+IBMaix*/
+SGIirix*/
+sun*/
+T3E*/
+unicos*/
