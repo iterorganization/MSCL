@@ -14,7 +14,7 @@ SRC= qexith.F qrdarg.F qrneon.F sighve.F svhic0.F svhih.F svhihe.F svieh.F svxhh
 objs=	$(SRC:.F=.o)
 OBJS=	$(objs:.c=.o)
 
-LIB = $(OBJECTCODE)/libmscl.a
+LIB = $(OBJECTCODE)/libmscl.so
 DEST = $(OBJS:%.o=$(OBJECTCODE)/%.o)
 
 $(OBJECTCODE)/%.o : %.F
@@ -26,11 +26,14 @@ $(OBJECTCODE)/%.o : %.c
 
 all: $(LIB)
 
-$(LIB): $(DEST) Makefile
-	ar -r $(LIB) $(DEST)
+$(LIB): $(OBJECTCODE)/libmscl.a
+	$(FC) -shared -fPIC $< -o $@
+
+$(OBJECTCODE)/libmscl.a: $(DEST) Makefile
+	ar -r $@ $(DEST)
 
 clean:
-	rm -rf ${OBJECTCODE}/*.o ${OBJECTCODE}/*.f $(LIB)
+	rm -rf $(OBJECTCODE)
 
 depend: $(SRC)
 	makedepend -f ${OBJECTCODE}/dependencies.${OBJECTCODE} ${INCLUDE} $^
