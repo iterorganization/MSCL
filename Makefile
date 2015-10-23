@@ -18,7 +18,7 @@ LIB = $(OBJECTCODE)/libmscl.so
 DEST = $(OBJS:%.o=$(OBJECTCODE)/%.o)
 
 $(OBJECTCODE)/%.o : %.F
-	${CPP} -P -C $(INCLUDE) $< ${OBJECTCODE}/$*.f
+	${CPP} -P $(INCLUDE) $< ${OBJECTCODE}/$*.f
 	$(COMPILE) -o ${OBJECTCODE}/$*.o ${OBJECTCODE}/$*.f
 
 $(OBJECTCODE)/%.o : %.c
@@ -47,7 +47,7 @@ tags:
 	rm -f TAGS ; etags src/*.F src/*.c src/*/*.F src/*/*.c
 
 $(OBJECTCODE)/import.o : import.F
-	${CPP} -P -C $(INCLUDE) $< $*.f
+	${CPP} -P $(INCLUDE) $< $*.f
 	$(COMPILENO) -o $*.o $*.f
 
 install: all
