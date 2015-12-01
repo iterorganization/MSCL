@@ -13,7 +13,11 @@ c***            (a.s.kukushkin, summer 1977)
 c***
 c*** approximation accurate to 3 decimal digits
 c*** needs a function to compute the integral exponent;
-c*** the present version relies on nag s13aae
+c*** the present version relies on nag s13aaf
+c*** Change by Leon Kos, nov 2015 : 
+c*** Nonexistent s13aae replaced by s13aaf
+c*** https://www.nag.co.uk/numeric/fl/manual/pdf/S/s13aaf.pdf
+c*** Replace s13aaf by netlib function, eone.
 c=====================================================
 c
       dimension em(5),bm(5),cm(8),xm(8)
@@ -34,7 +38,8 @@ c
       a=1.
       if(.not.l) a=al
       ex=exp(-al)
-      e2=s13aae(al,ifl)
+c      e2=s13aaf(al,ifl)
+      e2=eone(al)
       f=1.
       n1=n+1
       do 101 i=1,n1
@@ -109,7 +114,8 @@ c-----------------------------------------------------
           qq=qq+q*b
           rr=rr+r*b
   105 aa=aa*al
-      c=exp(-a*a)*pp+spi*erfc(a)*qq+s13aae(a*a,ifl)*rr
+c      c=exp(-a*a)*pp+spi*erfc(a)*qq+s13aaf(a*a,ifl)*rr
+      c=exp(-a*a)*pp+spi*erfc(a)*qq+eone(a*a)*rr
       expinv=expinv+c
       if(l) return
 c

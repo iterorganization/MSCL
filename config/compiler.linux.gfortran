@@ -1,11 +1,9 @@
-#  VERSION : 28.05.95 18:37
+CC       = cc
+CFLAGS   = -fPIC
 
-# File compiler.macro for SGI f77
+FC	 = gfortran
+FFLAGS   = -O3 -fPIC -fsecond-underscore
+NFLAGS	 = -O0 -fPIC -fsecond-underscore
 
-FC	 = gfortran -fsecond-underscore
-NFLAGS	 = -O0
-FFLAGS	 = -O3
-COMPILE  = ${FC} -c ${FFLAGS}
-COMPILENO  = ${FC} -c ${NFLAGS}
-CPP	 = -/lib/cpp -traditional
-
+CPP	 = cpp
+CPPFLAGS = -traditional -P

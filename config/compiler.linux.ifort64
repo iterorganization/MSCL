@@ -1,11 +1,9 @@
-#  VERSION : 28.05.95 18:37
-
-# File compiler.macro for SGI f77
+CC       = cc
+CFLAGS   = -fPIC
 
 FC	 = ifort
-NFLAGS	 = -O0
-FFLAGS	 = -O
-COMPILE  = ${FC} -c ${FFLAGS}
-COMPILENO  = ${FC} -c ${NFLAGS}
-CPP	 = -/lib/cpp -traditional
+FFLAGS	 = -O3 -fPIC
+NFLAGS	 = -O0 -fPIC
 
+CPP	 = cpp
+CPPFLAGS = -traditional -P
