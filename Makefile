@@ -25,7 +25,7 @@ $(LIB): $(OBJECTCODE)/libmscl.a
 	$(FC) -shared -fPIC $(DEST) -o $@
 
 $(OBJECTCODE)/libmscl.a: $(DEST) Makefile
-	ar -r $@ $(DEST)
+	$(AR) -r $@ $(DEST)
 
 clean:
 	rm -rf $(OBJECTCODE)

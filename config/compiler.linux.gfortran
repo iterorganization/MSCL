@@ -7,3 +7,5 @@ NFLAGS	 = -O0 -fPIC -fsecond-underscore
 
 CPP	 = cpp
 CPPFLAGS = -traditional -P
+
+AR       = ar
