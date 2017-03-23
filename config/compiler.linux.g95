@@ -4,8 +4,8 @@
 
 FC	 = g95
 NFLAGS	 = -O0
-FFLAGS	 = -O3
+FFLAGS	 = -O3 -fPIC
 COMPILE  = ${FC} -c ${FFLAGS}
 COMPILENO  = ${FC} -c ${NFLAGS}
-CPP	 = -/lib/cpp -traditional
+CPP	 = -/lib/cpp -C -P -traditional -ffreestanding
 

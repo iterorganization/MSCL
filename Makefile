@@ -45,7 +45,7 @@ $(OBJECTCODE)/import.o : import.F
 	${CPP} ${CPPFLAGS} $(INCLUDE) $< $*.f
 	${FC} -c ${NFLAGS} -o $*.o $*.f
 
-install: all
+install: ${OBJECTCODE}/libmscl.a
 	cp $(OBJECTCODE)/libmscl.a ${SOLPS_LIB}/libmscl.a
 	ranlib ${SOLPS_LIB}/libmscl.a
 
