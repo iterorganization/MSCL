@@ -3,9 +3,8 @@
 # File compiler.macro for SGI f77
 
 FC	 = g95
-NFLAGS	 = -O0
+NFLAGS	 = -O0 -fPIC
 FFLAGS	 = -O3 -fPIC
 COMPILE  = ${FC} -c ${FFLAGS}
 COMPILENO  = ${FC} -c ${NFLAGS}
 CPP	 = -/lib/cpp -C -P -traditional -ffreestanding
-
