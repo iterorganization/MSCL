@@ -1,3 +1,5 @@
+GIT_VERSION ?= $(shell git describe --abbrev=4 --dirty --always --tags)
+
 include config/compiler.${OBJECTCODE}
 
 INCLUDE=-Isrc/include
@@ -48,6 +50,8 @@ $(OBJECTCODE)/import.o : import.F
 install: ${OBJECTCODE}/libmscl.a
 	cp $(OBJECTCODE)/libmscl.a ${SOLPS_LIB}/libmscl.a
 	ranlib ${SOLPS_LIB}/libmscl.a
+	mkdir -p ${SOLPS_LIB}/pkgconfig
+	sed -e  's@%PREFIX%@${SOLPS_LIB}@g; s/%VERSION%/${GIT_VERSION}/g' src/pkgconfig/mscl.pc.in > ${SOLPS_LIB}/pkgconfig/mscl.pc
 
 ${OBJECTCODE}/dependencies.${OBJECTCODE}:
 	-mkdir -p ${OBJECTCODE}
