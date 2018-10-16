@@ -1,10 +1,13 @@
 #  VERSION : 28.05.95 18:37
 
+CC       = cc
+CFLAGS   = -fdefault-real-8 -fdefault-double-8 -O3 -fPIC -fsecond-underscore
+
 # File compiler.macro for SGI f77
 
 FC	 = g95
-NFLAGS	 = -O0 -fPIC
-FFLAGS	 = -O3 -fPIC
+NFLAGS	 = -r8 -O0 -fPIC
+FFLAGS	 = -r8 -O3 -fPIC
 COMPILE  = ${FC} -c ${FFLAGS}
 COMPILENO  = ${FC} -c ${NFLAGS}
 CPP	 = -/lib/cpp -C -P -traditional -ffreestanding
