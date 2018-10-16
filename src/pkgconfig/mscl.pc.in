@@ -1,6 +1,4 @@
-prefix=%PREFIX%
-exec_prefix=${prefix}
-libdir=${exec_prefix}/lib
+libdir=%LIBDIR%
 
 Name: libmscl
 Description: MSCL library

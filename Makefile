@@ -2,6 +2,12 @@ GIT_VERSION ?= $(shell git describe --abbrev=4 --dirty --always --tags)
 
 include config/compiler.${OBJECTCODE}
 
+LIBDIR := ${SOLPS_LIB}
+
+ifdef PREFIX
+  LIBDIR := $(PREFIX)/lib
+endif
+
 INCLUDE=-Isrc/include
 
 VPATH=src/amd:src/imprt:src/sfun:src/math:src/matr:src/util:src/vect
@@ -19,7 +25,7 @@ $(OBJECTCODE)/%.o : %.F
 	${FC} -c ${FFLAGS} -o ${OBJECTCODE}/$*.o ${OBJECTCODE}/$*.f
 
 $(OBJECTCODE)/%.o : %.c
-	$(CC) -c -fPIC -o ${OBJECTCODE}/$*.o $<
+	$(CC) -c ${CFLAGS} -o ${OBJECTCODE}/$*.o $<
 
 all: $(LIB)
 
@@ -48,10 +54,10 @@ $(OBJECTCODE)/import.o : import.F
 	${FC} -c ${NFLAGS} -o $*.o $*.f
 
 install: ${OBJECTCODE}/libmscl.a
-	cp $(OBJECTCODE)/libmscl.a ${SOLPS_LIB}/libmscl.a
-	ranlib ${SOLPS_LIB}/libmscl.a
-	mkdir -p ${SOLPS_LIB}/pkgconfig
-	sed -e  's@%PREFIX%@${SOLPS_LIB}@g; s/%VERSION%/${GIT_VERSION}/g' src/pkgconfig/mscl.pc.in > ${SOLPS_LIB}/pkgconfig/mscl.pc
+	mkdir -p ${LIBDIR}/pkgconfig
+	cp $(OBJECTCODE)/libmscl.a ${LIBDIR}/libmscl.a
+	ranlib ${LIBDIR}/libmscl.a
+	sed -e  's@%LIBDIR%@${LIBDIR}@g; s/%VERSION%/${GIT_VERSION}/g' src/pkgconfig/mscl.pc.in > ${LIBDIR}/pkgconfig/mscl.pc
 
 ${OBJECTCODE}/dependencies.${OBJECTCODE}:
 	-mkdir -p ${OBJECTCODE}
