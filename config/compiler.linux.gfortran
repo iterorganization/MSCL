@@ -1,9 +1,9 @@
 CC       = gcc
-CFLAGS   = -fdefault-real-8 -fdefault-double-8 -O3 -fPIC -fsecond-underscore
+CFLAGS   = -O3 -fPIC -fsecond-underscore
 
 FC	 = gfortran
-FFLAGS   = -fdefault-real-8 -fdefault-double-8 -O3 -fPIC -fsecond-underscore
-NFLAGS   = -fdefault-real-8 -fdefault-double-8 -O0 -fPIC -fsecond-underscore
+FFLAGS   = -O3 -fPIC -fsecond-underscore
+NFLAGS   = -O0 -fPIC -fsecond-underscore
 
 CPP	 = cpp
 CPPFLAGS = -traditional -P

@@ -1,9 +1,9 @@
 CC       = icc
-CFLAGS   = -r8 -O3 -fPIC
+CFLAGS   = -O3 -fPIC
 
 FC	 = ifort
-FFLAGS	 = -r8 -O3 -fPIC
-NFLAGS	 = -r8 -O0 -fPIC
+FFLAGS	 = -O3 -fPIC
+NFLAGS	 = -O0 -fPIC
 
 CPP	 = cpp
 CPPFLAGS = -traditional -P
