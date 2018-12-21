@@ -1,0 +1,7 @@
+libdir=@libdir@
+
+Name: @PACKAGE_NAME@
+Version: @PACKAGE_VERSION@
+Description: @PACKAGE_DESCRIPTION@
+URL: @PACKAGE_URL@
+Libs: -L${libdir} -l@PACKAGE_LIBNAME@

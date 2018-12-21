@@ -1,6 +1,0 @@
-libdir=%LIBDIR%
-
-Name: libmscl
-Description: MSCL library
-Version: %VERSION%
-Libs: -L${libdir} -lmscl

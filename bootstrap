@@ -1,0 +1,11 @@
+#! /bin/sh
+# Run ./bootstrap to generate the boilerplate scripts such as ./configure.
+
+if autoreconf --version 2>&1 > /dev/null ;then
+  autoreconf -f -v -i
+else
+  set -x 
+  aclocal --force -I m4 \
+  && autoconf --force \
+  && automake --add-missing --copy --force-missing
+fi
