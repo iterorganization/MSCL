@@ -32,7 +32,36 @@ AC_CONFIG_AUX_DIR([build-aux])
 ## --enable-maintainer-mode option. AM_MAINTAINER_MODE makes it a bit harder for users to shoot themselves in the foot.
 AM_MAINTAINER_MODE
 
+## OBJECTCODE mapping to F77 and FFLAGS etc
+## This may fail the configure step...
+AS_IF([test "x$OBJECTCODE" != "x"],[
+AS_CASE([$OBJECTCODE],
+[DECalpha],      [F77=f77;FFLAGS=-O;CPP=/lib/cpp],
+[IBMaix],        [F77=xlf;FFLAGS=-O;CPP=/lib/cpp],
+[linux.Fujitsu], [F77=f95f;FFLAGS="-O3 -Am -X9 -Kfast,eval -x-";CPP=-/lib/cpp],
+[linux.g95],     [CC=cc;CFLAGS="-O3 -fsecond-underscore";F77=g95;FFLAGS="-r8 -O3";CPP="-/lib/cpp -C -P -traditional -ffreestanding"],
+[linux.gfortran],[CC=gcc;CFLAGS="-O3 -fsecond-underscore";F77=gfortran;FFLAGS="-O3 -fsecond-underscore";CPP=cpp;CPPFLAGS="-traditional -P";AR=ar],
+[linux.ifort64], [CC=icc;CFLAGS="-O3";F77=ifort;FFLAGS="-O3";CPP=cpp;CPPFLAGS="-traditional -P";AR=xiar],
+[linux.Intel],   [F77=ifort;FFLAGS=-O;CPP="-/lib/cpp -traditional"],
+[linux.Intel64], [F77="f95i -v 9.1";FFLAGS=-O;CPP="-/lib/cpp -traditional"],
+[linux.Intel_EM],[F77=ifort;FFLAGS=-O;CPP="-/lib/cpp -traditional"],
+[linux.lf95],    [F77=lf95;FFLAGS=-O3;CPP="-/lib/cpp -traditional"],
+[linux_nag_f95], [CPP="-/lib/cpp -traditional"],
+[linux_pgf90|linux.pgf90|linux_pgf90_GW],
+                 [F77=pgf90;FFLAGS=-O;CPP="-/lib/cpp -traditional"],
+[SGIirix],       [F77=f77;FFLAGS="-O -nocpp -static";CPP=/lib/cpp],
+[SGIirix_64],    [F77=f77;FFLAGS="-64 -O -nocpp -static";CPP=/lib/cpp],
+[SGIirix_n32],   [F77=f77;FFLAGS="-O -nocpp -static -n32";CPP=/lib/cpp],
+[sun4c],         [F77=f77;FFLAGS=-O;CPP=/lib/cpp],
+[sun5],          [F77=f77;FFLAGS=-O;CPP=/usr/ccs/lib/cpp],
+[sun5.Fujitsu],  [F77=f90;FFLAGS="-O3 -Ad -Am -X9 -Kfast,gs,V8PLUS,GREG,eval -x-";CPP=/usr/ccs/lib/cpp],
+[
+ AC_MSG_ERROR([OBJECTCODE was specified but none of the predefined patterns matched])
+])
+])
+
 AM_INIT_AUTOMAKE([1.6 foreign subdir-objects])
+
 ## Use one of the Fortran compilers, set it as default language.
 AC_PROG_F77([gfortran ifort pgfortran g95 lf95 f95f f95i f95n pgf90 xlf])
 AC_LANG([Fortran 77])
