@@ -29,6 +29,7 @@ AC_CONFIG_SRCDIR([configure.ac])
 ## Auxiliary build tools are to found here. (e.g., install-sh, config.sub, config.guess) and M4 files.
 AC_CONFIG_MACRO_DIR([m4])
 AC_CONFIG_AUX_DIR([build-aux])
+AC_REQUIRE_AUX_FILE([tap-driver.sh])
 ## --enable-maintainer-mode option. AM_MAINTAINER_MODE makes it a bit harder for users to shoot themselves in the foot.
 AM_MAINTAINER_MODE
 
@@ -97,6 +98,7 @@ AC_SUBST([PACKAGE_LIBNAME])
 ## Output files to generate
 AC_CONFIG_FILES([Makefile])
 AC_CONFIG_FILES([src/Makefile src/mscl.pc])
+AC_CONFIG_FILES([tests/Makefile])
 
 AC_OUTPUT
 

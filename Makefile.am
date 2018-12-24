@@ -1,6 +1,6 @@
 ACLOCAL_AMFLAGS = -I m4
 
-SUBDIRS = src
+SUBDIRS = src tests
 
 # See build-aux/git-version-gen
 EXTRA_DIST = $(top_srcdir)/.version
