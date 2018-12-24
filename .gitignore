@@ -20,6 +20,9 @@ m4/ltsugar.m4
 m4/ltversion.m4
 Makefile
 Makefile.in
-src/.deps
-src/.libs
-
+.deps
+.libs
+.dirstamp
+src/mscl.pc
+tests/*.log
+tests/*.trs
