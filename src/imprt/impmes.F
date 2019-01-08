@@ -6,7 +6,7 @@ c
       character*60 msf(15)
       data msf/
      1   '(9h ** key  ,a8,3h,  ,i3,7h values)',
-     2   '('' ** key is abscent **'')',
+     2   '('' ** key is absent **'')',
      3   '(9h ** key  ,a8,'' : nonpositive length of format list'')',
      4   '(9h ** key  ,a8,'' : illegal symbol in format list'')',
      5   '(9h ** key  ,a8,'' : incompatible items in format list'')',

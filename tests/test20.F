@@ -1,6 +1,11 @@
         program test20
-        implicit none
+#include <../src/imprt/impcom.inc>
         external fcrtst
+
+        immed=.false.
+        keylen=8
+        mimp=1
+        lena=8
 
         WRITE(*,*)'1..3 # Number of tests in this program'
         WRITE(*,*)'ok 1 - Hello from ' // PACKAGE_STRING
@@ -36,6 +41,7 @@ c
         else
           write(*,*) 'not ok 2 - idum now is ', idum
         end if
+        return
  20     call resime(rdummy)
         if (rdummy.eq.1.234567) then
           write(*,*) 'ok 3 - rdummy now is ', rdummy
