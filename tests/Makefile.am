@@ -1,9 +1,9 @@
 ACLOCAL_AMFLAGS = -I m4
 
-check_PROGRAMS = test10
+check_PROGRAMS = test10 test20
 AM_DEFAULT_SOURCE_EXT = .F
 
-test10_LDADD = $(top_builddir)/src/libmscl.la
+LDADD = $(top_builddir)/src/libmscl.la $(AM_LDFLAGS)
 
 TEST_LOG_DRIVER = env AM_TAP_AWK='$(AWK)' $(SHELL) \
 	$(top_srcdir)/build-aux/tap-driver.sh

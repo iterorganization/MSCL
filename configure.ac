@@ -41,8 +41,8 @@ AS_CASE([$OBJECTCODE],
 [IBMaix],        [F77=xlf;FFLAGS=-O;CPP=/lib/cpp],
 [linux.Fujitsu], [F77=f95f;FFLAGS="-O3 -Am -X9 -Kfast,eval -x-";CPP=-/lib/cpp],
 [linux.g95],     [CC=cc;CFLAGS="-O3 -fsecond-underscore";F77=g95;FFLAGS="-r8 -O3";CPP="-/lib/cpp -C -P -traditional -ffreestanding"],
-[linux.gfortran],[CC=gcc;CFLAGS="-O3 -fsecond-underscore";F77=gfortran;FFLAGS="-O3 -fsecond-underscore";CPP=cpp;CPPFLAGS="-traditional -P";AR=ar],
-[linux.ifort64], [CC=icc;CFLAGS="-O3";F77=ifort;FFLAGS="-O3";CPP=cpp;CPPFLAGS="-traditional -P";AR=xiar],
+[linux.gfortran],[CC=gcc;CFLAGS="-O3 -fsecond-underscore";F77=gfortran;FFLAGS="-O3 -fsecond-underscore";CPP=cpp;CPPFLAGS="-P";AR=ar],
+[linux.ifort64], [CC=icc;CFLAGS="-O3";F77=ifort;FFLAGS="-O3";CPP=cpp;CPPFLAGS="-P";AR=xiar],
 [linux.Intel],   [F77=ifort;FFLAGS=-O;CPP="-/lib/cpp -traditional"],
 [linux.Intel64], [F77="f95i -v 9.1";FFLAGS=-O;CPP="-/lib/cpp -traditional"],
 [linux.Intel_EM],[F77=ifort;FFLAGS=-O;CPP="-/lib/cpp -traditional"],
@@ -63,20 +63,8 @@ AS_CASE([$OBJECTCODE],
 
 AM_INIT_AUTOMAKE([1.6 foreign subdir-objects])
 
-## Use one of the Fortran compilers, set it as default language.
-AC_PROG_F77([gfortran ifort pgfortran g95 lf95 f95f f95i f95n pgf90 xlf])
-AC_LANG([Fortran 77])
-AC_LANG_WERROR
-AC_PROG_CC([gcc icc pgcc cc])
 
-## Check which archiving tool to use. This needs to be done before the AM_PROG_LIBTOOL macro.
-AS_IF([test "x$AR" = x],[AC_CHECK_PROGS([AR], [ar xar], [:], [$PATH])])
-AC_SUBST([AR])
-## Export the AR macro so that it will be placed in the libtool file correctly.
-export AR
 
-AC_PROG_MAKE_SET
-AC_PROG_INSTALL
 AC_PATH_PROG([TR], [tr])
 AC_PATH_PROG([ETAGS], [etags])
 
@@ -84,6 +72,16 @@ AC_PATH_PROG([ETAGS], [etags])
 LT_PREREQ([2.2])
 ## dlopen - This will use an improved version of libtool
 LT_INIT([dlopen])
+## Use one of the Fortran compilers, set it as default language.
+AC_PROG_F77([gfortran ifort pgfortran g95 lf95 f95f f95i f95n pgf90 xlf])
+
+# AM_CFLAGS is an automake construct which should be used by Makefiles
+# instead of CFLAGS, as CFLAGS is reserved solely for the user to define.
+# This applies to FCFLAGS, CXXFLAGS, CPPFLAGS, and LDFLAGS as well.
+AC_SUBST(AM_CFLAGS)
+AC_SUBST(AM_FCFLAGS)
+AC_SUBST(AM_LDFLAGS)
+AC_SUBST(AM_FFLAGS,[$AM_FCFLAGS])
 
 ## Use pkg-config
 PKG_PROG_PKG_CONFIG

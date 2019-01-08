@@ -2,12 +2,11 @@
 LT_F_VERS_INTERFACE=@LT_F_VERS_INTERFACE@
 LT_F_VERS_REVISION=@LT_F_VERS_REVISION@
 LT_F_VERS_AGE=@LT_F_VERS_AGE@
+AM_FFLAGS=@AM_FFLAGS@
+AM_LDFLAGS=@AM_LDFLAGS@
 ACLOCAL_AMFLAGS="-I m4"
 
 ## src/Makefile.am
-
-## Include src directory
-AM_FCFLAGS=@FC_MODFLAG@$(top_builddir)/src/
 
 ## This is our main target, the Fortran library
 lib_LTLIBRARIES=libmscl.la
