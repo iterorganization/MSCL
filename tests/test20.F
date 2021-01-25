@@ -6,6 +6,8 @@
         character*8 cdummy, list(4)
         common /test_data/ ddummy, darray, rdummy, rarray,
      ,                     idum  , iarray, cdummy, list
+        logical is_equal_real, is_equal_dble
+        external is_equal_real, is_equal_dble
         external fcrtst
 
         call impblk
@@ -26,11 +28,13 @@
           write(*,*) 'not ok 2 - idum now is ', idum
           error stop
         end if
-        if (rdummy.eq.0..or.rdummy.eq.-666.) then
+        if (is_equal_real(rdummy,0.e0).or.
+     &      is_equal_real(rdummy,-666.e0)) then
           write(*,*) 'not ok 3 - rdummy now is ', rdummy
           error stop
         end if
-        if (ddummy.eq.0.d0.or.ddummy.eq.-666.d0) then
+        if (is_equal_dble(ddummy,0.d0).or.
+     &      is_equal_dble(ddummy,-666.d0)) then
           write(*,*) 'not ok 4 - ddummy now is ', ddummy
           error stop
         end if
@@ -53,6 +57,8 @@
         integer i, j, idum, iarray(3), isame
         common /test_data/ ddummy, darray, rdummy, rarray,
      ,                     idum  , iarray, cdummy, list
+        logical is_equal_real, is_equal_dble
+        external is_equal_real, is_equal_dble
 c
 c*** List of keywords
         data nms / 'itest   ','rtest   ','dtest   ','ctest   ',
@@ -74,7 +80,7 @@ c
         end if
         return
  20     call resime(rdummy)
-        if (rdummy.eq.1.234567) then
+        if (is_equal_real(rdummy,1.234567e0)) then
           write(*,*) 'ok 3 - rdummy now is ', rdummy
         else
           write(*,*) 'not ok 3 - rdummy now is ', rdummy
@@ -82,7 +88,7 @@ c
         end if
         return
  30     call resimd(ddummy)
-        if (ddummy.eq.1.234567d0) then
+        if (is_equal_dble(ddummy,1.234567d0)) then
           write(*,*) 'ok 4 - ddummy now is ', ddummy
         else
           write(*,*) 'not ok 4 - ddummy now is ', ddummy
@@ -128,3 +134,33 @@ c
         write(*,*) (list(i),i=1,4)
         return
         end subroutine fcrtst
+
+        logical function is_equal_real(a,b)
+        implicit none
+        real*4 a, b
+        real*4 small
+        intrinsic epsilon
+
+        small = 2.e0*epsilon(1.0e0)
+        if (a.ne.0.e0.and.b.ne.0.e0) then
+          is_equal_real = abs((abs(a)-abs(b))/(abs(a)+abs(b))).le.small
+        else
+          is_equal_real = a.eq.0.e0.and.b.eq.0.e0
+        end if
+        return
+        end function
+
+        logical function is_equal_dble(a,b)
+        implicit none
+        real*8 a, b
+        real*8 small
+        intrinsic epsilon
+
+        small = 2.d0*epsilon(1.0d0)
+        if (a.ne.0.d0.and.b.ne.0.d0) then
+          is_equal_dble = abs((abs(a)-abs(b))/(abs(a)+abs(b))).le.small
+        else
+          is_equal_dble = a.eq.0.d0.and.b.eq.0.d0
+        end if
+        return
+        end function
