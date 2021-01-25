@@ -1,8 +1,11 @@
       subroutine impchf(form,lfr)
+      implicit none
+      integer lfr
 c
 c  version : 14.01.87
 c
 #include "impcom.inc"
+      integer i, j, ll, l
       character c,form(mfr,lfr)
 c=====================================================
 c

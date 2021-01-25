@@ -26,3 +26,6 @@ Makefile.in
 src/mscl.pc
 tests/*.log
 tests/*.trs
+tests/test10
+tests/test20
+TAGS

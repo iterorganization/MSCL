@@ -1,19 +1,21 @@
       subroutine import(impaux)
+      implicit none
 c
 c  version : 28.05.95 18:19
 c
 #include "impcom.inc"
-      character*3 w,bfin*8
+      character w*3,bfin*8
       data bfin /'finish'/
 c
-      if(fin.eq.1.d0) call bsend(bfin,fin,8)
-      if(promp(1).eq.1.d0) call bfill(promp,16,' ')
+      call impblk
+      if(fin.eq.'12345678') call bsend(bfin,fin,8)
+      if(promp(1).eq.'12345678') call bfill(promp,16,' ')
       write (w,700) maxlin
-      fr(2:4)=w
+      write (fr,'(a,a3,a)') '(',w,'a1)'
       write (w,700) lenw
-      fd(6:8)=w
-      fe(6:8)=w
-      fi(6:8)=w
+      write (fd,'(a,a3,a)') '(bn,d',w,'.0)'
+      write (fe,'(a,a3,a)') '(bn,e',w,'.0)'
+      write (fi,'(a,a3,a)') '(bn,i',w,')'
   700 format (i3)
 c
       erenc=.false.
@@ -43,23 +45,30 @@ c
 c
 c
 c=====================================================
-      block data impblk
+      subroutine impblk
+      implicit none
 c
 #include "impcom.inc"
+      logical, save :: impblk_init
+      data impblk_init /.false./
 c
-      data  jmess ,  mimp ,  mess , keylen,  lfin /
-     /        2   ,   5   ,   6   ,   6   ,   72  /,
-     ,       lena ,  mfr  , immed , fixkey/
-     /        6   ,   1   ,.true. ,.false./
-      data aform/'a','d','e','i'/
-      data number/'1','2','3','4','5','6','7','8',
-     ,   '9','0',' ',',','.','+','-','(',')'/
-      data term / ' ', ',', '*', '(', ')' /
-      data        fd     ,     fe       ,    fi      /
-     /      '(bn,d   .0)', '(bn,e   .0)', '(bn,i   )'/,
-     ,             fr        /
-     /        '(   a1)'/
-      data  len / 8,8,4,4 /, fin / 1.d0 /
-      data  promp / 2*1.d0 /
+      if(impblk_init) return
+      jmess = 2
+      mimp = 5
+      mess = 6
+      keylen = 6
+      lfin = 72
+      lena = 6
+      mfr = 1
+      immed = .true.
+      fixkey = .false.
+      aform = (/'a','d','e','i'/)
+      number = (/'1','2','3','4','5','6','7','8',
+     ,   '9','0',' ',',','.','+','-','(',')'/)
+      term = (/ ' ', ',', '*', '(', ')' /)
+      len = (/ 8,8,4,4 /)
+      fin = '12345678'
+      promp = (/ '12345678', '12345678' /)
+      impblk_init = .true.
 c=====================================================
       end

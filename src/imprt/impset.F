@@ -1,4 +1,6 @@
       subroutine impset(nel)
+      implicit none
+      integer nel
 c
 c  version : 14.01.87
 c

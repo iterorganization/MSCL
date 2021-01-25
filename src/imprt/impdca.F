@@ -1,10 +1,13 @@
       subroutine impdca(a,b,*)
+      implicit none
 c
 c  version : 14.01.87
 c
 #include "impcom.inc"
       character a(lenw),b(lenw),c*(lenw)
+      integer i
       real*8 d
+      real*4 e
 c=====================================================
 c
       call bsend(a,b,lena)

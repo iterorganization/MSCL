@@ -1,4 +1,6 @@
       subroutine impmes(l)
+      implicit none
+      integer l
 c
 c  version : 19.01.87
 c

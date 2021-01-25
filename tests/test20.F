@@ -1,37 +1,67 @@
         program test20
 #include <../src/imprt/impcom.inc>
+        real*4 rdummy, rarray(4,3)
+        real*8 ddummy, darray(4,3)
+        integer idum, iarray(3)
+        character*8 cdummy, list(4)
+        common /test_data/ ddummy, darray, rdummy, rarray,
+     ,                     idum  , iarray, cdummy, list
         external fcrtst
 
-        immed=.false.
-        keylen=8
-        mimp=1
-        lena=8
-
-        WRITE(*,*)'1..3 # Number of tests in this program'
+        call impblk
+        WRITE(*,*)'1..9 # Number of tests in this program'
         WRITE(*,*)'ok 1 - Hello from ' // PACKAGE_STRING
 
-        open(unit=1,file='test.dat')
+        jmess = 0
+        mimp = 1
+        idum = -1
+        immed = .false.
+        rdummy = -666.
+        ddummy = -666.d0
+        cdummy = 'NOT SET'
+        open(unit=mimp,file='test.dat',err=90)
         CALL import(fcrtst)
-        close(1)
-
+        close(mimp)
+        if (idum.eq.0.or.idum.eq.-1) then
+          write(*,*) 'not ok 2 - idum now is ', idum
+          error stop
+        end if
+        if (rdummy.eq.0..or.rdummy.eq.-666.) then
+          write(*,*) 'not ok 3 - rdummy now is ', rdummy
+          error stop
+        end if
+        if (ddummy.eq.0.d0.or.ddummy.eq.-666.d0) then
+          write(*,*) 'not ok 4 - ddummy now is ', ddummy
+          error stop
+        end if
+        if (cdummy.eq.' '.or.cdummy.eq.'NOT SET') then
+          write(*,*) 'not ok 5 - cdummy now is ', trim(cdummy)
+          error stop
+        end if
+        goto 100
+ 90     error stop 'Did not open test.dat'
+100     continue
         END
 
         subroutine fcrtst(nam)
         implicit none
         integer nnm
-        parameter (nnm=2)
-        real*4 rdummy
-        character*8 nam, name, nms(nnm)
-        integer i, idum
+        parameter (nnm=8)
+        real*4 rdummy, rarray(4,3)
+        real*8 ddummy, darray(4,3)
+        character*8 nam, name, nms(nnm), cdummy, list(4)
+        integer i, j, idum, iarray(3), isame
+        common /test_data/ ddummy, darray, rdummy, rarray,
+     ,                     idum  , iarray, cdummy, list
 c
 c*** List of keywords
-        data nms / 'itest','rtest' /
+        data nms / 'itest   ','rtest   ','dtest   ','ctest   ',
+     ,             'iarray  ','rarray  ','darray  ','list    '/
 c       
-        idum = -1
-        rdummy = -666.
         call locase(nam,name,8)
         do i = 1, nnm
-          if(name.eq.nms(i)) go to (10,20), i
+          if(name.eq.nms(i))
+     .     go to (10,20,30,40,50,60,70,80), i
         end do
         return
 c
@@ -40,6 +70,7 @@ c
           write(*,*) 'ok 2 - idum now is ', idum
         else
           write(*,*) 'not ok 2 - idum now is ', idum
+          error stop
         end if
         return
  20     call resime(rdummy)
@@ -47,6 +78,53 @@ c
           write(*,*) 'ok 3 - rdummy now is ', rdummy
         else
           write(*,*) 'not ok 3 - rdummy now is ', rdummy
+          error stop
         end if
+        return
+ 30     call resimd(ddummy)
+        if (ddummy.eq.1.234567d0) then
+          write(*,*) 'ok 4 - ddummy now is ', ddummy
+        else
+          write(*,*) 'not ok 4 - ddummy now is ', ddummy
+          error stop
+        end if
+ 40     call resima(cdummy)
+        if (cdummy(1:4).eq.'TEST') then
+          write(*,*) 'ok 5 - cdummy now is ', trim(cdummy)
+        else
+          write(*,*) 'not ok 5 - cdummy now is ', trim(cdummy)
+          error stop
+        end if
+        return
+ 50     call rearri(iarray,3,i)
+        if (i.ne.3) then
+          write(*,*) 'not ok 6 - iarray size is ', i
+          error stop
+        end if
+        if (iarray(1).ne.1.or.iarray(2).ne.2.or.iarray(3).ne.3) then
+          write(*,*) 'not ok 6 - iarray is ', (iarray(i),i=1,3)
+          error stop
+        end if
+        return
+ 60     call rearre(rarray,3*4,i)
+        if (i.ne.12) then
+          write(*,*) 'not ok 7 - rarray dimension is ', i
+          error stop
+        end if
+        write(*,*) ((rarray(i,j),i=1,4),j=1,3)
+        return
+ 70     call rearrd(darray,3*4,i)
+        if (i.ne.12) then
+          write(*,*) 'not ok 8 - darray dimension is ', i
+          error stop
+        end if
+        write(*,*) ((darray(i,j),i=1,4),j=1,3)
+        return
+ 80     call rearra(list,4,i)
+        if (i.ne.4) then
+          write(*,*) 'not ok 9 - list dimension is ', i
+          error stop
+        end if
+        write(*,*) (list(i),i=1,4)
         return
         end subroutine fcrtst

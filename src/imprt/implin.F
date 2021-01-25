@@ -1,19 +1,20 @@
       subroutine implin(nme)
+      implicit none
 c
 c  version : 12.02.93 19:06
 c
 #include "impcom.inc"
+      integer i
       character nme(maxkey),bbl*8
-      real*8 bl
       data bbl / '        ' /
 c=====================================================
 c
-      call bsend(bbl,bl,8)
-      if(promp(1).ne.bl .or. promp(2).ne.bl)
-     -                          write (mess,700) promp
-  700 format(1x,2a8)
+      if(promp(1).ne.bbl .or. promp(2).ne.bbl)
+     - write (mess,700) 'promp(1):',promp(1),
+     -                ', promp(2):',promp(2)
+  700 format(1x,a,a8,a,a8)
       read (mimp,fr,err=40,end=35) (ln(i),i=1,lfin)
-      yline = .true.
+      yline=.true.
       kline=kline+1
       nonam=.true.
       lbeg=1
@@ -36,7 +37,7 @@ c
 c-----------------------------------------------------
 c*** fixed key format
 c
- 20   call  bsend(ln,nam,keylen)
+ 20   call bsend(ln,nam,keylen)
       lbeg=keylen+1
  30   nonam=.false.
       return

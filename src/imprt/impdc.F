@@ -1,4 +1,8 @@
       subroutine impdc(l,d,w,*)
+      implicit none
+      integer l
+      real*8 d
+      real*4 w
 c
 c  version : 14.01.87
 c

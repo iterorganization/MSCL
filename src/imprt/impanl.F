@@ -1,14 +1,17 @@
       subroutine impanl(arr,lar,nel,form,lfr)
+      implicit none
+      integer lar,nel,lfr
 c
 c  version : 15.01.87
 c
 #include "impcom.inc"
+      integer i,j,k,l,ll,m
       character c,form(mfr,lfr),arr(*)
 c=====================================================
 c
       if(dumanl) return
 c=====================================================
-      do 100  j=lbeg,lfin+1
+      do 100 j=lbeg,lfin+1
       if(j.gt.lfin) go to 60
 c-----------------------------------------------------
       c=ln(j)

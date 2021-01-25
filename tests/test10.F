@@ -8,5 +8,6 @@
                 WRITE(*,*)'ok 2 - low now is ' // low
         ELSE
                 WRITE(*,*)'not ok 2 - low now is ' // low
+                ERROR STOP
         ENDIF
         END
