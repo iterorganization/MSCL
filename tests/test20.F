@@ -10,9 +10,22 @@
         external is_equal_real, is_equal_dble
         external fcrtst
 
-        call impblk
         WRITE(*,*)'1..9 # Number of tests in this program'
         WRITE(*,*)'ok 1 - Hello from ' // PACKAGE_STRING
+
+        mfr = 1
+        lfin = 72
+        keylen=8
+        lena=8
+        fixkey=.false.
+        fin = repeat(' ',8)
+        promp(1) = repeat(' ',8)
+        promp(2) = repeat(' ',8)
+        len = (/ 8, 8, 4, 4/)
+        aform = (/'a','d','e','i'/)
+        term = (/ ' ', ',', '*', '(', ')' /)
+        number = (/'1','2','3','4','5','6','7','8',
+     ,   '9','0',' ',',','.','+','-','(',')'/)
 
         jmess = 0
         mimp = 1
@@ -69,6 +82,7 @@ c
           if(name.eq.nms(i))
      .     go to (10,20,30,40,50,60,70,80), i
         end do
+        call scipit
         return
 c
  10     call resimi(idum)
@@ -131,7 +145,7 @@ c
           write(*,*) 'not ok 9 - list dimension is ', i
           error stop
         end if
-        write(*,*) (list(i),i=1,4)
+        write(*,'(4(1x,a))') (trim(list(i)),i=1,4)
         return
         end subroutine fcrtst
 

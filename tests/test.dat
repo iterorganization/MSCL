@@ -1,3 +1,4 @@
+testdata
 itest
   1234567
 rtest
@@ -24,4 +25,6 @@ list
   D
   T
  He
+dummy
+ blah
 finish
