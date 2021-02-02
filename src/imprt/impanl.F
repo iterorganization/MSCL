@@ -5,7 +5,7 @@ c
 c  version : 15.01.87
 c
 #include "impcom.inc"
-      integer i,j,k,l,ll,m
+      integer i,j,k,l,ll,m,ii
       character c,form(mfr,lfr),arr(*)
 c=====================================================
 c
@@ -144,12 +144,14 @@ c-----------------------------------------------------
       go to ll
 c-----------------------------------------------------
  85   m=ka
-      do 104  i=1,nrpb
+      do 104 i=1,nrpb
       k=krpb
  87   exls=nel.ge.lar
       if(exls) go to 92
       if(form(1,kf).ne.form(1,krpf)) go to 94
-      call bsend(arr(k),arr(ka),leng)
+      do ii=1,leng
+        arr(ka+ii-1)=arr(k+ii-1)
+      end do
       nel=nel+1
       nin=nin+1
       ninp=ninp+1
