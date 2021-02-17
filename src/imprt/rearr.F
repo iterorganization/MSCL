@@ -23,6 +23,8 @@ c
 c*** analyse the line
 c
  10   call impanl(arr,lar,nel,form,lfr)
+      len = (/ 8, 8, 4, 4/)
+      len(1) = lena
       yline = .false.
 c
 c*** and proceed to the next one

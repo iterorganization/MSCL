@@ -60,13 +60,15 @@
 100     continue
         END
 
-        subroutine fcrtst(nam)
+        subroutine fcrtst(unm)
         implicit none
+#include <../src/imprt/impcom.inc>
         integer nnm
         parameter (nnm=8)
         real*4 rdummy, rarray(4,3)
         real*8 ddummy, darray(4,3)
-        character*8 nam, name, nms(nnm), cdummy, list(4)
+        character*8 unm, name, nms(nnm), list(4)
+        character*12 cdummy
         integer i, j, idum, iarray(3), isame
         common /test_data/ ddummy, darray, rdummy, rarray,
      ,                     idum  , iarray, cdummy, list
@@ -77,7 +79,7 @@ c*** List of keywords
         data nms / 'itest   ','rtest   ','dtest   ','ctest   ',
      ,             'iarray  ','rarray  ','darray  ','list    '/
 c       
-        call locase(nam,name,8)
+        call locase(unm,name,8)
         do i = 1, nnm
           if(name.eq.nms(i))
      .     go to (10,20,30,40,50,60,70,80), i
@@ -108,7 +110,9 @@ c
           write(*,*) 'not ok 4 - ddummy now is ', ddummy
           error stop
         end if
- 40     call resima(cdummy)
+ 40     lena=12
+        call resima(cdummy)
+        lena=8
         if (cdummy(1:4).eq.'TEST') then
           write(*,*) 'ok 5 - cdummy now is ', trim(cdummy)
         else
