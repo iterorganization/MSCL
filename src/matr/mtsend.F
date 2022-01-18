@@ -9,10 +9,12 @@ c=====================================================
 c=====================================================
 c
       do 100 j=1,n
-          do 100 i=1,m
+          do i=1,m
               b(i,j)=a(i,j)
+          end do
  100  continue
 c
+      return
       end
 c
 c
@@ -22,10 +24,12 @@ c
       integer a(ma,*),b(mb,*)
 c
       do 100 j=n,1,-1
-          do 100 i=m,1,-1
+          do i=m,1,-1
               b(i,j)=a(i,j)
+          end do
  100  continue
 c
+      return
       end
 c
 c
@@ -35,8 +39,10 @@ c
       real a(ma,*),b(mb,*),c(mc,*)
 c
       do 100 j=1,n
-          do 100 i=1,m
+          do i=1,m
               c(i,j)=a(i,j)*fa+b(i,j)*fb
+          end do
  100  continue
 c
+      return
       end

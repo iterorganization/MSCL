@@ -24,12 +24,14 @@ c
           if(iex.ne.0) go to 30
 101   continue
       do 103 i=1,n
-          do 103 j=1,4
+          do j=1,4
               y(i)=y(i)+f(i,j)*h6*bm(j)
+          end do
 103   continue
       x=x+h
       return
 c=====================================================
  30   ist=1
+      return
 c=====================================================
       end

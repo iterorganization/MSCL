@@ -33,7 +33,8 @@ c
           ind(k)=ka
           ind(k+1)=i
           ka=ka+m
- 100  k=k+2
+          k=k+2
+ 100  continue
       kn=n+n
 c
       mm=md+1
@@ -43,7 +44,7 @@ c
           kk=ki+1
           r=0.
           km=0
-          do 102 i=1,mm
+          do i=1,mm
               k=ind(kk)
               s=a(k)
               sa=abs(s)
@@ -52,7 +53,8 @@ c
               km=kk
               r=sa
               ss=s
- 102      kk=kk+2
+ 102          kk=kk+2
+          end do
 c
           if(km.eq.0) go to 30
 c
@@ -78,15 +80,18 @@ c
               do 104 ii=2,m
                   a(la-1)=a(la)-r*a(ll)
                   ll=ll+1
- 104          la=la+1
+                  la=la+1
+ 104          continue
               a(la-1)=0.
               lb=ind(kk+1)
               b(lb)=b(lb)-r*b(kb)
- 103      kk=kk+2
+              kk=kk+2
+ 103      continue
 c
  15       if(kz.le.0) mm=mm-1
           ki=ki+2
- 101  kz=kz-1
+          kz=kz-1
+ 101  continue
 c
       ka=ind(ki+1)
       kb=ind(ki+2)
@@ -108,14 +113,15 @@ c
               lb=ind(kk+2)
               s=s-a(la)*b(lb)
               la=la+1
- 106      kk=kk+2
+               kk=kk+2
+ 106      continue
 c
  20       b(kb)=s/a(ka)
  105  continue
 c
       n1=n-1
       ki=0
-      do 107 j=1,n1
+      do j=1,n1
           kb=ind(ki+2)
           do 108 k=j,n
               if(kb.eq.j) go to 107
@@ -130,7 +136,8 @@ c
               ind(ki+2)=kb
  108      continue
           go to 40
- 107  ki=ki+2
+ 107      ki=ki+2
+      end do
       irt=0
       return
 c
@@ -148,6 +155,7 @@ c
       return
 c
  60   irt=-n
+      return
 c
       end
 c
@@ -161,13 +169,15 @@ c
       k=md
       do 100 j=1,md
           do 101 i=1,l
-          a(i,j)=a(i+k,j)
+              a(i,j)=a(i+k,j)
  101      continue
           ll=l+1
           do 102 i=ll,m
               a(i,j)=0.
  102      continue
           k=k-1
- 100  l=l+1
+          l=l+1
+ 100  continue
 c
+      return
       end

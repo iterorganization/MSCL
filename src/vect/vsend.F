@@ -7,8 +7,10 @@ c
       entry ivsend(a,b,n)
 c
       do 100 i=1,n
- 100  b(i)=a(i)
+        b(i)=a(i)
+ 100  continue
 c
+      return
       end
 c
 c
@@ -24,6 +26,7 @@ c
          a(i)=0.
  110  continue
 c
+      return
       end
 c
 c
@@ -35,8 +38,10 @@ c
       entry irvsnd(a,b,n)
 c
       do 120 i=n,1,-1
- 120  b(i)=a(i)
+        b(i)=a(i)
+ 120  continue
 c
+      return
       end
 c
 c
@@ -48,8 +53,10 @@ c
       entry ivfill(a,n,k)
 c
       do 130 i=1,n
- 130  a(i)=k
+        a(i)=k
+ 130  continue
 c
+      return
       end
 c
 c
@@ -63,6 +70,8 @@ c
       do 100 i=1,n
           u=a(i)
           a(i)=b(i)
- 100  b(i)=u
+          b(i)=u
+ 100  continue
 c
+      return
       end

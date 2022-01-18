@@ -32,7 +32,8 @@ c
       do 101 i=1,maxkey
       if(ln(i).eq.blnc) go to 30
       nme(lbeg)=ln(i)
- 101  lbeg=lbeg+1
+      lbeg=lbeg+1
+ 101  continue
       go to 30
 c-----------------------------------------------------
 c*** fixed key format
@@ -45,5 +46,6 @@ c=====================================================
  35   backspace mimp
  40   nam=fin
       nonam=.false.
+      return
 c=====================================================
       end

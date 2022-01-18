@@ -68,7 +68,8 @@ c
       e1=eps/32.
 c
  10   do 100 i=1,n
-100   f(i,6)=y(i)
+        f(i,6)=y(i)
+100   continue
       x1=x
 c
  20   h=amin1(h,t-x)
@@ -87,7 +88,8 @@ c
           if(d.gt.eps) then
               d1=0.
               do 102 k=1,4
-102           d1=d1+abs(f(i,k))
+                d1=d1+abs(f(i,k))
+102           continue
               d1=d1*0.25
               if(d.gt.eps*d1) then
                   h=h*0.5
@@ -108,7 +110,8 @@ c
       if(ub .and. h.lt.hmax) h=2.*h
       x=x1
       do 103 i=1,n
-103   y(i)=f(i,6)
+        y(i)=f(i,6)
+103   continue
       if(abs(x).ge.t) return
       go to 20
 c=====================================================

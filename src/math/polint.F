@@ -10,6 +10,8 @@ c
          do 101 i=1,n
               if(i.ne.j) al=al*(x-a(i))/(a(j)-a(i))
  101     continue
- 100  r=r+al*f(j)
+         r=r+al*f(j)
+ 100  continue
 c
+      return
       end

@@ -9,7 +9,7 @@ char *dt;
      int y;
      time(&s); t = localtime(&s); y = t->tm_year;
      sprintf(dt,"%02d.%02d.%02d", t->tm_mday, (t->tm_mon)+1, y);
-     return;
+     return 0;
 }
 date2_(dt)
 char *dt;

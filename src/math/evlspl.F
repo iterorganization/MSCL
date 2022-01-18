@@ -50,11 +50,15 @@ c*** evaluate spline at m points
       do 40 k=1,m
 c*** find the interval
          d = u(k)-x(i)
-         if (d) 5,25,15
+         if (d.lt.0.) go to 5
+         if (d.eq.0.) go to 25
+         if (d.gt.0.) go to 15
     5    if (i .eq. 1) go to 30
          i = i-1
          d = u(k)-x(i)
-         if (d) 5,25,20
+         if (d.lt.0.) go to 5
+         if (d.eq.0.) go to 25
+         if (d.gt.0.) go to 20
    10    i = i+1
          d = dd
    15    if (i .ge. nx) go to 35
@@ -81,4 +85,5 @@ c*** u(i) >  x(nx)  -  extrapolation
       if (jer .gt. 0) print *,'*** evlspl: u < x(1)'
       if (ker .gt. 0) print *,'*** evlspl: u > x(nx)'
 c======================================================================
+      return
       end

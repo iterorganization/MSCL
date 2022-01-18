@@ -71,60 +71,61 @@ c
       call sys(n,x,f)
       dl1=vmodsq(f,n)
       iit=1
-      do 100 it=1,mi
-      if(nk.lt.4) go to 1
-  9   continue
-      print 700,iter,nout,nsr,y2,dl1
-  700 format(' newmin: iter,nout,nsr,y2,dl1 = ',3(i3,1h,),1p,2e12.4)
-      if(nk.eq.4) go to 10
-      print 701,x
-      print 701,f
-  701 format(1p,7e11.4)
- 10   if(iit.eq.0) return
-  1   call der(n,x,d)
-      do 104 i=1,n
-      d(i,n+1)=-f(i)
- 104  continue
-      call lineqn(d,n,ner)
-      if(ner.eq.0) go to 2
-      newmin=1
-      if(nk.gt.0) print 702,ner
-  702 format('newmin : derivative matrix ',
+      do it=1,mi
+        if(nk.lt.4) go to 1
+  9     continue
+        print 700,iter,nout,nsr,y2,dl1
+  700   format(' newmin: iter,nout,nsr,y2,dl1 = ',3(i3,1h,),1p,2e12.4)
+        if(nk.eq.4) go to 10
+        print 701,x
+        print 701,f
+  701   format(1p,7e11.4)
+ 10     if(iit.eq.0) return
+  1     call der(n,x,d)
+        do 104 i=1,n
+          d(i,n+1)=-f(i)
+ 104    continue
+        call lineqn(d,n,ner)
+        if(ner.eq.0) go to 2
+        newmin=1
+        if(nk.gt.0) print 702,ner
+  702   format('newmin : derivative matrix ',
      '                'singularity in ',i3,' column')
-      go to 3
-  2   do 102 i=1,n
-      x(i)=x(i)+d(i,1)
- 102  continue
-      nout=0
-      nsr=0
-      do 101 j=1,mr
-      if(lim(n,x)) 4,4,5
-  4   nout=nout+1
-      go to 6
-  5   call sys(n,x,f)
-      dl2=vmodsq(f,n)
-      if(dl2.ge.dl1) go to 6
-      nsr=j
-      dl1=dl2
-      y2=vmodsq(d,n)
-      go to 11
-  6   do 103 i=1,n
-      d(i,1)=0.5*d(i,1)
-      x(i)=x(i)-d(i,1)
- 103  continue
- 101  continue
-      if(nsr.eq.0) go to 7
-      call vsend(d,x,n)
-      call vsend(d(1,2),f,n)
- 11   if(dl1.le.eps) go to 8
-      go to 100
-  8   newmin=0
-      if(nk.eq.3) print 705,iter
-  705 format(' newmin:',i5,'  iterations')
-      if(nk.lt.4) return
-      iit=0
-      go to 9
- 100  iter=iter+1
+        go to 3
+  2     do 102 i=1,n
+          x(i)=x(i)+d(i,1)
+ 102    continue
+        nout=0
+        nsr=0
+        do 101 j=1,mr
+          if(lim(n,x).gt.0.) go to 5
+  4       nout=nout+1
+          go to 6
+  5       call sys(n,x,f)
+          dl2=vmodsq(f,n)
+          if(dl2.ge.dl1) go to 6
+          nsr=j
+          dl1=dl2
+          y2=vmodsq(d,n)
+          go to 11
+  6       do 103 i=1,n
+            d(i,1)=0.5*d(i,1)
+            x(i)=x(i)-d(i,1)
+ 103      continue
+ 101    continue
+        if(nsr.eq.0) go to 7
+        call vsend(d,x,n)
+        call vsend(d(1,2),f,n)
+ 11     if(dl1.le.eps) go to 8
+        go to 100
+  8     newmin=0
+        if(nk.eq.3) print 705,iter
+  705   format(' newmin:',i5,'  iterations')
+        if(nk.lt.4) return
+        iit=0
+        go to 9
+ 100    iter=iter+1
+      end do
       newmin=3
       if(nk.gt.0) print 703
   703 format(' newmin : short of iterations')

@@ -12,7 +12,7 @@ c
       else
          l=m-n
          k=m
-         do 100 i=1,l
+         do i=1,l
               if(a(k).eq.' ') go to 100
               if(n.le.8) then
                    call bsend(a(k-n+1),b,n)
@@ -23,8 +23,10 @@ c
               end if
               return
 c=====================================================
- 100     k=k-1
+ 100          k=k-1
+         end do
          call bsend(a,b,n)
       end if
+      return
 c=====================================================
       end
