@@ -3,7 +3,9 @@
 *.l[oa]
 
 # Autotools files
-.tarball-version
+!.tarball-version # explicitly exclude from .gitignore
+# ^ This file should only exist in tarballed copies, not version-controlled
+# checkouts (see ./build-aux/git-version-gen).
 .version
 aclocal.m4
 autom4te.cache/
