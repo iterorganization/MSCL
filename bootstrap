@@ -9,3 +9,7 @@ else
   && autoconf --force \
   && automake --add-missing --copy --force-missing
 fi
+
+if test -f .tarball-version ;then
+  echo "WARNING: Found .tarball-version, delete it and rerun ./bootstrap unless you know what you are doing." >&2
+fi
