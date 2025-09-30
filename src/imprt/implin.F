@@ -4,8 +4,9 @@ c
 c  version : 12.02.93 19:06
 c
 #include "impcom.inc"
-      integer i
+      integer i, ierr
       character nme(maxkey),bbl*8
+      character(len=maxlin) line
       data bbl / '        ' /
 c=====================================================
 c
@@ -13,7 +14,11 @@ c
      - write (mess,700) 'promp(1):',promp(1),
      -                ', promp(2):',promp(2)
   700 format(1x,a,a8,a,a8)
-      read (mimp,fr,err=40,end=35) (ln(i),i=1,lfin)
+c      read (mimp,fr,err=40,end=35) (ln(i),i=1,lfin)
+      read (mimp,'(a)',err=40,end=35,iostat=ierr) line
+      do i = 1, maxlin
+      ln(i)=line(i:i)
+      enddo
       yline=.true.
       kline=kline+1
       nonam=.true.
