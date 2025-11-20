@@ -61,3 +61,22 @@ Clear out any spurious build product:
 make clean          # clean compilation, not configure scripts
 make distclean      # cleans everything, return to initial tarball state
 ```
+
+
+## Contributors
+
+Copyright (c) 1977, 1979, 1983, 1985-1989, 1991-1995, 1997-1998, Kurchatov Institute,
+1, Akademika Kurchatova pl., Moscow, 123182, Russia
+
+Copyright (c) 2001, ITER Garching Joint Work Site,
+Boltzmannstraße 2, D-85748 Garching, Germany
+
+Copyright (c) 2000, 2010, Max-Planck-Institut für Plasmaphysik,
+Boltzmannstraße 2, D-85748 Garching, Germany
+
+Copyright (c) 2010-2012, LSPM, CNRS,
+1, place Aristide-Briand, 92195 Meudon Cedex, France
+
+Copyright (c) 2008, 2014-2015, 2017-2025, ITER Organization,
+Route de Vinon-sur-Verdon, CS 90 046, 13067 St. Paul Lez Durance Cedex, France
+
