@@ -12,7 +12,7 @@ ACLOCAL_AMFLAGS="-I m4"
 lib_LTLIBRARIES=libmscl.la
 
 ## Add libtool numbers to Fortran library
-libmscl_la_LDFLAGS=-version-info $(LT_F_VERS_INTERFACE):$(LT_F_VERS_REVISION):$(LT_F_VERS_AGE) $(AM_LDFLAGS)
+libmscl_la_LDFLAGS=-no-undefined -version-info $(LT_F_VERS_INTERFACE):$(LT_F_VERS_REVISION):$(LT_F_VERS_AGE) $(AM_LDFLAGS)
 
 ## These are the sources to Fortran library
 libmscl_la_SOURCES=\
