@@ -1,6 +1,6 @@
 ACLOCAL_AMFLAGS = -I m4
 
-check_PROGRAMS = test10 test20
+check_PROGRAMS = test10 test20 test30
 AM_DEFAULT_SOURCE_EXT = .F
 
 LDADD = $(top_builddir)/src/libmscl.la $(AM_LDFLAGS)
