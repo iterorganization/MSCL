@@ -30,4 +30,5 @@ tests/*.log
 tests/*.trs
 tests/test10
 tests/test20
+tests/test30
 TAGS
